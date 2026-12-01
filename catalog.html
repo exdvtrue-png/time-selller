@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог часов — TIMESELLER, Бишкек</title>
+  <meta name="description" content="Каталог оригинальных часов в Бишкеке: Seiko, Tissot, G-Shock, Longines. Фильтры по бренду, механизму, диаметру, цене и салону.">
+  <meta name="theme-color" content="#F3EFE7">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Prata&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261201g">
+  <script src="assets/js/tweaks-boot.js?v=20261201g"></script>
+</head>
+<body data-page="catalog">
+  <a class="visually-hidden" href="#main">К содержимому</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <section class="vitrine" aria-labelledby="catalog-title">
+      <div class="container page-head">
+        <nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span data-crumb>Каталог</span></nav>
+        <div class="page-head__row">
+          <div>
+            <h1 id="catalog-title" data-title>Каталог часов</h1>
+            <p class="lead" data-lead>Только оригинал. Наличие в ГУМе и Бишкек Парке обновляется ежедневно.</p>
+          </div>
+          <ul class="promises" aria-label="Что входит в покупку">
+            <li>Только оригинал</li>
+            <li>Гарантия</li>
+            <li>Подгонка браслета</li>
+            <li>Доставка</li>
+          </ul>
+        </div>
+      </div>
+      <div class="container">
+        <div class="scn-tabs" role="tablist" aria-label="Подборки" data-scn></div>
+      </div>
+    </section>
+
+    <div class="container" style="padding-bottom:var(--section)">
+      <div class="brand-bar" role="group" aria-label="Бренды" data-brandbar></div>
+
+      <div class="toolbar">
+        <div class="avail" role="radiogroup" aria-label="Наличие и салон для примерки" data-avail>
+          <button type="button" role="radio" class="avail__opt" data-avail-v="all">Все</button>
+          <button type="button" role="radio" class="avail__opt" data-avail-v="stock">В наличии <span class="avail__n num" data-avail-n="stock"></span></button>
+          <button type="button" role="radio" class="avail__opt" data-avail-v="gum">ГУМ <span class="avail__n num" data-avail-n="gum"></span></button>
+          <button type="button" role="radio" class="avail__opt" data-avail-v="park"><span class="avail__long">Бишкек&nbsp;</span>Парк <span class="avail__n num" data-avail-n="park"></span></button>
+        </div>
+        <div class="toolbar__row">
+          <button type="button" class="btn btn--outline btn--m filters-btn" data-filters-open aria-controls="filters" aria-expanded="false"><span data-icon="sliders"></span>Фильтры <span class="num" data-fcount></span></button>
+          <p class="toolbar__count" aria-live="polite" data-count>Загружаем…</p>
+          <label class="sort">
+            <span class="visually-hidden">Сортировка</span>
+            <select class="select" id="sort" data-sort>
+              <option value="actual">По актуальности</option>
+              <option value="asc">Сначала дешевле</option>
+              <option value="desc">Сначала дороже</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="active-filters" data-active></div>
+
+      <div class="catalog">
+        <aside class="filters" id="filters" data-filters aria-label="Фильтры">
+          <div class="filters__head"><strong>Фильтры</strong><button type="button" class="icon-btn" data-filters-close aria-label="Закрыть"><span data-icon="close"></span></button></div>
+          <div class="filters__scroll">
+            <div class="fgroup"><fieldset><legend>Бренд</legend><div data-group="brand"></div></fieldset></div>
+            <div class="fgroup"><fieldset><legend>Категория</legend><div data-group="cat"></div></fieldset></div>
+            <div class="fgroup"><fieldset><legend>Механизм</legend><div data-group="mech"></div></fieldset></div>
+            <div class="fgroup"><fieldset><legend>Диаметр корпуса</legend><div data-group="size"></div></fieldset></div>
+            <div class="fgroup">
+              <fieldset><legend>Цена, сом</legend>
+                <div class="fprice">
+                  <input class="input num" type="number" inputmode="numeric" min="0" step="500" placeholder="от" aria-label="Цена от" data-min>
+                  <span>—</span>
+                  <input class="input num" type="number" inputmode="numeric" min="0" step="500" placeholder="до" aria-label="Цена до" data-max>
+                </div>
+                <p class="fprice__hint num" data-price-hint></p>
+              </fieldset>
+            </div>
+          </div>
+          <div class="filters__foot">
+            <button type="button" class="btn btn--outline btn--m" data-reset>Сбросить</button>
+            <button type="button" class="btn btn--primary btn--m" data-filters-close data-show>Показать</button>
+          </div>
+        </aside>
+
+        <div>
+          <h2 class="visually-hidden">Модели</h2>
+          <div class="grid" data-grid aria-live="polite"></div>
+        </div>
+      </div>
+
+      <section class="ask" id="ask" aria-labelledby="ask-title">
+        <div class="ask__copy">
+          <h2 id="ask-title">Не нашли нужную модель или&nbsp;бренд?</h2>
+          <p class="lead">Напишите название или референс — за пару минут проверим ГУМ и Бишкек Парк или привезём под&nbsp;заказ.</p>
+        </div>
+        <div class="ask__form">
+          <label class="field"><span class="field__label">Бренд или модель <span class="muted">(необязательно)</span></span>
+            <input class="input" type="text" maxlength="120" placeholder="Например: Orient Kamasu, зелёный циферблат" data-ask-q></label>
+          <div class="ask__btns">
+            <a class="btn btn--wa" href="#" target="_blank" rel="noopener" data-ask-wa><span data-icon="wa"></span>Спросить в WhatsApp</a>
+            <button type="button" class="btn btn--ig" data-ask-ig><span data-icon="ig"></span>Спросить в Instagram</button>
+          </div>
+          <p class="channels__hint">Для Instagram текст запроса скопируется — останется вставить его в Директ.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div class="filters-scrim" data-filters-close hidden></div>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="assets/js/config.js?v=20261201g"></script>
+  <script src="assets/js/fallback-data.js?v=20261201g"></script>
+  <script src="assets/js/core.js?v=20261201g"></script>
+  <script src="assets/js/ui.js?v=20261201g"></script>
+  <script src="assets/js/pages/catalog.js?v=20261201g"></script>
+</body>
+</html>
